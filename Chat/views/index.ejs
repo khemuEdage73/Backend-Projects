@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1>All Chats</h1>
+   <button class="new_btn"> <a href="/chats/newchat">Add Chat</a></button>
+    <hr>
+
+    <% for (let chat of result) { %>
+        <div class="chat">
+            <p>From: <%= chat.from %>
+            </p>
+            <p>To:<%= chat.to %>
+            </p>
+            <div class="message">
+                <p>
+                    <%= chat.message %>
+                </p>
+            </div>
+           <button class="edit_btn btn"> <a href="/chats/<%= chat.id %>/edit">Edit</a></button>
+        </div>
+        <hr>
+        <br><br>
+        <% } %>
+</body>
+
+</html>
