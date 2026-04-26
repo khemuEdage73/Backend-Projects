@@ -3,18 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/edit.css">
     <title>Document</title>
 </head>
 <body>
-    <h1>Edit Chat</h1>
-    <form action="/chats/<%= chat.id %>?_method=PATCH" method="post">
+    
+    <form action="/chats/<%= chat.id %>/edit?_method=PATCH" method="post">
+        <h1>Edit Chat</h1>
         <label for="from">From:</label>
-        <input type="text" value="<%= chat.from %>" id="from" name="from"> <br><br>
+        <input type="text" value="<%= chat.from %>" id="from" name="from" disabled> <br><br>
         <label for="to">To:</label>
-        <input type="text" value="<%= chat.to%>" name="to"><br> <br>
+        <input type="text" value="<%= chat.to%>" name="to" id="to" disabled><br> <br>
         <label for="message">Message:</label>
         <textarea name="message" id="message" name="message"><%= chat.message %></textarea>
-        <button type="submit">Save Changes</button>
+        <button type="submit" >Save Changes</button>
     </form>
 </body>
 </html>

@@ -1,0 +1,48 @@
+body{
+    margin: 0px;
+    padding: 0px;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    box-sizing: border-box;
+}
+
+form h1{
+    text-align: center;
+}
+form{
+    background-color: aliceblue;
+    height: 400px;
+    width: 300px;
+    padding: 10px;
+    border-radius: 14px;
+}
+
+form #from{
+    border: none ;
+}
+
+form #to{
+    border: none;
+}
+
+form #message{
+    display: block;
+    width: 100%;
+    margin-top: 5px;
+}
+
+form button{
+    background-color: dodgerblue;
+    margin-top: 20px;
+    border: none;
+    padding: 10px;
+    color: white;
+    border-radius: 5px;
+}
+
+form button:hover{
+   transform: scale(1.1);
+}

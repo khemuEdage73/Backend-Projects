@@ -42,7 +42,7 @@ app.get("/chats/newchat", (req,res) =>{
   res.render("newchat.ejs");
 })
 
-app.post("/chats", async(req, res) =>{
+app.post("/chats/newchat", async(req, res) =>{
   const newChat = new Chat({
     from: req.body.from,
     to: req.body.to,
@@ -68,13 +68,12 @@ app.get("/chats/:id/edit", async (req, res) =>{
       }
 })
 
-app.patch("/chats/:id", async(req, res)=>{
+app.patch("/chats/:id/edit", async(req, res)=>{
   let {id} = req.params;
-  console.log(req.body.from);
   let chat_changes = req.body;
  console.log(chat_changes);
   try{
-  let updatedChat = await Chat.findByIdAndUpdate(id, chat_changes, {returnDocument: 'after', runValidators: true});
+   await Chat.findByIdAndUpdate(id, chat_changes, { runValidators: true});
 
   res.redirect("/chats");
   }catch(err){
@@ -82,7 +81,17 @@ app.patch("/chats/:id", async(req, res)=>{
   }
 });
 
-
+app.delete("/chats/:id", async(req, res)=> {
+  let id = req.params.id;
+  console.log(id);
+  try{
+    await Chat.findByIdAndDelete(id);
+  }
+  catch(err){
+    res.send(err);
+  }
+  res.redirect("/chats");
+})
 
 
   app.listen(port, ()=>{
